@@ -12,7 +12,7 @@ Arsène is the BrownRook K3s GPU worker.
 - GPU: NVIDIA GeForce RTX 3090, 24 GB VRAM
 - K3s role: worker/agent
 - Control plane: `k3s1` at `192.168.2.230`
-- K3s: `v1.36.4+k3s1` on both k3s1 and Arsène
+- K3s: `v1.36.8+k3s1` on k3s1, Arsène and Longbow (2026-12-30)
 - containerd: `2.3.4-k3s1.36` on both nodes
 
 ## Host prerequisites
@@ -103,7 +103,7 @@ nc -vz rabbitmq 5672
 
 The RabbitMQ endpoint on k3s1 (`10.42.1.13:5672`) was reachable.
 
-## Control-plane upgrade
+## Historical control-plane upgrade (2026-09-27)
 
 On 2026-09-27, k3s1 was upgraded from `v1.34.5+k3s1` through `v1.35.8+k3s1` to `v1.36.4+k3s1`. A verified offline backup of `/var/lib/rancher/k3s/server` was taken before the upgrade.
 
@@ -133,3 +133,5 @@ is a manual diagnostic and remains excluded from `kustomization.yaml`.
 This change does not switch native Ollama, Jupyter, host drivers, or CUDA toolkit
 packages. Support for this Red Hat AI image must be checked separately from
 RHEL Premium subscription availability.
+
+Current platform pins and the December 2026 upgrade record: [platform upgrades](../../../runbooks/platform-upgrades.md). The historical CUDA validation above is not a new validation against the December platform versions.

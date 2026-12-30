@@ -34,3 +34,14 @@ ha-check:
 
 ha-preflight:
 	bash scripts/kan-132/preflight.sh
+
+# Argo CD binaries/CRDs are bootstrapped separately from its GitOps settings.
+KUBE_CONTEXT ?= brownrook-k3s1
+.PHONY: platform-argocd-render platform-argocd-apply
+platform-argocd-render:
+	@kubectl kustomize kubernetes/platform/argocd
+
+platform-argocd-apply:
+	kubectl --context "$(KUBE_CONTEXT)" apply --server-side -k kubernetes/platform/argocd
+	kubectl --context "$(KUBE_CONTEXT)" -n argocd rollout status deployment --timeout=180s
+	kubectl --context "$(KUBE_CONTEXT)" -n argocd rollout status statefulset/argocd-application-controller --timeout=180s

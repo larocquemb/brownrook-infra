@@ -17,7 +17,7 @@ if [[ -z "$TARGET" ]]; then
 fi
 
 # Pin version consciously (change consciously)
-K3S_VERSION="v1.35.1+k3s1"
+K3S_VERSION="v1.36.8+k3s1"
 
 REMOTE_BOOTSTRAP="/opt/brownrook/bootstrap/k3s"
 REMOTE_CFG_DIR="/etc/rancher/k3s"

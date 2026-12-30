@@ -14,7 +14,7 @@ if [[ -z "$TARGET" ]]; then
   exit 2
 fi
 
-METALLB_VERSION="v0.14.5"
+METALLB_VERSION="v0.16.2"
 POOL_RANGE="192.168.2.240-192.168.2.250"
 RUN_TEST="${RUN_TEST:-1}"
 

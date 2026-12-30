@@ -21,7 +21,7 @@ APP_NS="${APP_NS:-brownrook-idc}"
 RELEASE="${RELEASE:-brownrook-idc}"
 
 # ---- cert-manager (pin version for repeatability)
-CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.14.5}"
+CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.22.0}"
 
 # ---- Files (relative to this script directory)
 ROUTE53_SECRET_FILE="${ROUTE53_SECRET_FILE:-${BASE_DIR}/route53-credentials.secret.yaml}"
