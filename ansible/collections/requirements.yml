@@ -1,4 +1,7 @@
 ---
 collections:
-  - name: ansible.posix
-    version: 2.2.2
+  # Official ansible.posix 2.2.2 release, pinned to its immutable upstream commit.
+  # Git source avoids depending on Galaxy API availability during validation.
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: e98d9a0756458be1ac710988498000973889075c
